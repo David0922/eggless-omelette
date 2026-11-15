@@ -62,6 +62,7 @@ install_essentials() {
     htop \
     iputils-ping \
     jq \
+    less \
     lsb-release \
     tmux \
     tree \
