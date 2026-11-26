@@ -1,14 +1,20 @@
-setup
+install dependencies
 
 ```bash
-yarn
+pnpm install
+```
+
+update dependencies
+
+```bash
+pnpm update
 ```
 
 run locally
 
 ```bash
-yarn build
-yarn start
+pnpm build
+pnpm start
 ```
 
 containerize
