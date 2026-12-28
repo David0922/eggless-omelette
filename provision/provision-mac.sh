@@ -54,7 +54,7 @@ install_essentials() {
     # vim \
     # zip \
 
-  $INSTALL --cask rectangle
+  $INSTALL --cask rectangle scroll-reverser
 }
 
 install_boost() {
