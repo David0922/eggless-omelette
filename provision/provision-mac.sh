@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# usage: bash -c "$(curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/main/provision/provision-mac.sh)"
+# usage: bash -c "$(curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/cqw/provision/provision-mac.sh)"
 
 set -e -x
 
@@ -8,7 +8,7 @@ INSTALL='brew install --quiet'
 UPDATE='brew update --quiet'
 UPGRADE='brew upgrade --quiet'
 
-WORK_DIR=/Users/$USER/work-dir
+WORK_DIR=/Users/$USER/work_dir
 BIN=$WORK_DIR/bin
 SETTINGS_DIR=$WORK_DIR/settings
 
@@ -19,8 +19,8 @@ export PATH=$PATH:$BIN
 reset_dir() {
   sudo rm -rf $WORK_DIR || true
 
-  sudo touch /etc/synthetic.conf
-  sudo sed -i '' "/work-dir/d" /etc/synthetic.conf
+  # sudo touch /etc/synthetic.conf
+  # sudo sed -i '' "/work-dir/d" /etc/synthetic.conf
 
   mkdir $WORK_DIR
 
@@ -31,8 +31,8 @@ reset_dir() {
     $WORK_DIR/downloads/screenshots \
     $WORK_DIR/tmp
 
-  printf "$USER\t$WORK_DIR\n" | sudo tee -a /etc/synthetic.conf
-  printf "work-dir\t$WORK_DIR\n" | sudo tee -a /etc/synthetic.conf
+  # printf "$USER\t$WORK_DIR\n" | sudo tee -a /etc/synthetic.conf
+  # printf "work-dir\t$WORK_DIR\n" | sudo tee -a /etc/synthetic.conf
 }
 
 install_essentials() {
@@ -42,10 +42,10 @@ install_essentials() {
     colordiff \
     jq \
     ninja \
-    reattach-to-user-namespace \
-    tmux \
     tree \
     wget
+    # tmux \
+    # reattach-to-user-namespace \
     # curl \
     # htop \
     # make \
@@ -68,7 +68,7 @@ install_boost() {
 }
 
 install_go() {
-  GO_VER=1.27.4
+  GO_VER=1.27.5
   OS=darwin
   ARCH=arm64
   GO_TAR=go$GO_VER.$OS-$ARCH.tar.gz
@@ -216,10 +216,10 @@ install_conan() {
 install_vcpkg() {
   cd $BIN
   $INSTALL pkg-config
-  git clone --branch 2025.01.13 --depth 1 https://github.com/microsoft/vcpkg.git
+  git clone --branch 2026.10.16 --depth 1 https://github.com/microsoft/vcpkg.git
   cd vcpkg
-  git fetch origin tag 2025.12.12
-  git checkout 2025.12.12
+  # git fetch origin tag 2025.12.12
+  # git checkout 2025.12.12
   ./bootstrap-vcpkg.sh -disableMetrics
   cd $WORK_DIR/downloads
 }
@@ -244,15 +244,15 @@ install_zsh_plugin() {
 install_zsh() {
   # $INSTALL zsh
 
-  curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/main/provision/.zshrc \
+  curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/cqw/provision/.zshrc \
     -o $HOME/.zshrc
 
   # $INSTALL starship
-  # curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/main/provision/starship.toml \
+  # curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/cqw/provision/starship.toml \
   #   -o $SETTINGS_DIR/starship.toml
 
   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $SETTINGS_DIR/powerlevel10k
-  curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/main/provision/.p10k.zsh \
+  curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/cqw/provision/.p10k.zsh \
     -o $SETTINGS_DIR/.p10k.zsh
 
   install_zsh_plugin zsh-users zsh-autosuggestions
@@ -272,17 +272,17 @@ reset_dir
 
 cd $WORK_DIR/downloads
 
-softwareupdate --agree-to-license --install-rosetta
-arch -x86_64 echo 'testing rosetta 2'
+# softwareupdate --agree-to-license --install-rosetta
+# arch -x86_64 echo 'testing rosetta 2'
 
-curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/main/provision/tmux.conf \
-  -o $SETTINGS_DIR/tmux.conf
+# curl -fsSL https://raw.githubusercontent.com/David0922/eggless-omelette/cqw/provision/tmux.conf \
+#   -o $SETTINGS_DIR/tmux.conf
 
 bash -c "NONINTERACTIVE=1 $(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # change screenshots location
-defaults write com.apple.screencapture location $WORK_DIR/downloads/screenshots
+# defaults write com.apple.screencapture location $WORK_DIR/downloads/screenshots
 
 install_essentials
 
@@ -290,15 +290,15 @@ install_essentials
 install_go
 # install_bazel # requires go
 # install_jdk
-install_nodejs
+# install_nodejs
 install_pipx
 # install_python_micromamba
-install_python_virtualenv
+# install_python_virtualenv
 # install_rust
 install_uv # requires pipx
-install_conan # requires pipx
+# install_conan # requires pipx
 install_vcpkg
-install_vlc
+# install_vlc
 install_zsh
 
 clean_up
@@ -320,4 +320,4 @@ echo 'manually configure:
   vscode
   xcode'
 
-sudo reboot
+# sudo reboot
